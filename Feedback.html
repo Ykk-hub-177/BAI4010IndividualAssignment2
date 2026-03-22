@@ -1,0 +1,82 @@
+<!doctype html>
+<!-- feedback1.html -->
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <link rel="stylesheet" href="css/default.css" />
+    <title>Contact Us</title>
+  </head>
+  <body>
+    <main class="Feedback">
+      <h4>Feedback Form ... Let Us Know What You Think</h4>
+      <form id="contact" method="post" action="feedbackFormProcess.php">
+        <table>
+          <tr>
+            <td>Salutation:</td>
+            <td>
+              <select name="salute">
+                <option>&nbsp;</option>
+                <option>Mrs.</option>
+                <option>Ms.</option>
+                <option>Mr.</option>
+                <option>Dr.</option>
+              </select>
+            </td>
+          </tr>
+          <tr>
+            <td>First Name:</td>
+            <td><input type="text" name="firstName" size="40" /></td>
+          </tr>
+          <tr>
+            <td>Last Name:</td>
+            <td><input type="text" name="lastName" size="40" /></td>
+          </tr>
+          <tr>
+            <td>E-mail Address:</td>
+            <td><input type="text" name="email" size="40" /></td>
+          </tr>
+          <tr>
+            <td>Phone Number:</td>
+            <td><input type="text" name="phone" size="40" /></td>
+          </tr>
+          <tr>
+            <td>Subject:</td>
+            <td><input type="text" name="subject" size="40" /></td>
+          </tr>
+          <tr>
+            <td>Comments:</td>
+            <td><textarea name="message" rows="6" cols="30"></textarea></td>
+          </tr>
+          <tr>
+            <td colspan="2">
+              Please check here if you wish to receive a reply:
+              <input type="checkbox" name="reply" value="yes" />
+            </td>
+          </tr>
+        </table>
+      </form>
+      <button id="submitBtn">Submit</button>
+    </main>
+    <script>
+      const form = document.getElementById("contact");
+      const submitBtn = document.getElementById("submitBtn");
+
+      submitBtn.addEventListener("click", () => {
+        const salute = form.salute.value;
+        const firstName = form.firstName.value;
+        const lastName = form.lastName.value;
+        const email = form.email.value;
+        const phone = form.phone.value;
+        const subject = form.subject.value;
+        const message = form.message.value;
+        const reply = form.reply.checked ? "Yes" : "No";
+
+        const summary = `Salutation: ${salute}\nFirst Name: ${firstName}\nLast Name: ${lastName}\nEmail: ${email}\nPhone: ${phone}\nSubject: ${subject}\nComments: ${message}\nReceive Reply: ${reply}`;
+
+        if (confirm(`Please confirm your submission:\n\n${summary}`)) {
+          form.submit();
+        }
+      });
+    </script>
+  </body>
+</html>

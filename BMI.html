@@ -1,0 +1,68 @@
+<!doctype html>
+<!-- bmi2.html -->
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Body Mass Index Calculator</title>
+  </head>
+  <body>
+    <main class="BMI">
+      <h4 class="Centered">Body Mass Index Calculator</h4>
+      <p>
+        Body Mass Index (BMI) is used as an indicator of total body fat. In
+        order to calculate your BMI, please input your height and weight.
+      </p>
+      <form id="bmiForm" method="post" action="bmi.php">
+        <table>
+          <tr>
+            <td>Height:</td>
+            <td><input type="text" name="height" size="7" /></td>
+            <td>Unit:</td>
+            <td>
+              <input type="radio" name="heightUnit" value="cm" checked /> cm
+            </td>
+            <td><input type="radio" name="heightUnit" value="in" /> in</td>
+          </tr>
+          <tr>
+            <td>Weight:</td>
+            <td><input type="text" name="weight" size="7" /></td>
+            <td>Unit:</td>
+            <td>
+              <input type="radio" name="weightUnit" value="kg" checked /> kg
+            </td>
+            <td><input type="radio" name="weightUnit" value="lb" /> lb</td>
+          </tr>
+          <tr>
+            <td colspan="5">
+              E-mail address (optional):
+              <input type="email" name="email" size="25" />
+            </td>
+          </tr>
+          <tr>
+            <td colspan="5">
+              Send BMI to your e-mail?
+              <input type="checkbox" name="sendEmail" value="yes" />
+            </td>
+          </tr>
+        </table>
+      </form>
+      <button type="submit" form="bmiForm">Submit</button>
+      <button type="reset" form="bmiForm">Reset</button>
+      <p>
+        Total body fat is correlated to the risk of certain diseases which can
+        be potentially fatal. BMI is valid for both men and women. However, it
+        should only be used as a guideline as it has some limitations. It may
+        overestimate the body fat in muscular persons and underestimate the body
+        fat in persons who have lost muscle mass.
+      </p>
+      <p>
+        More information can be found at the
+        <a href="https://www.nhlbi.nih.gov/calculate-your-bmi"
+          >National Institute of Health</a
+        >
+        website. Our calculator is based on the formula obtained from this site.
+      </p>
+    </main>
+    <script src="bmi.js"></script>
+  </body>
+</html>
